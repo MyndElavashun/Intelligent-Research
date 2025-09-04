@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🚨 Emergency Marketing Services - Get Results in 24 Hours!</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        body { font-family: Arial; margin: 0; background: #f0f0f0; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { background: red; color: white; text-align: center; padding: 20px; }
+        .service { background: white; margin: 20px 0; padding: 20px; border-radius: 10px; }
+        .price { font-size: 30px; color: red; font-weight: bold; }
+        .buy-button { background: green; color: white; padding: 15px 30px; border: none; font-size: 18px; cursor: pointer; border-radius: 5px; }
+        .buy-button:hover { background: darkgreen; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚨 EMERGENCY MARKETING SERVICES</h1>
+        <h2>Get Your Business Online in 24 Hours!</h2>
+    </div>
+    
+    <div class="container">
+        <div class="service">
+            <h3>🚨 Website Emergency Fix</h3>
+            <p>Perfect for: Broken websites, urgent updates</p>
+            <p>Delivery: 6 hours</p>
+            <div class="price">$297</div>
+            <button class="buy-button" onclick="buyNow('website-fix', 29700)">🔥 BUY NOW</button>
+        </div>
+        
+        <div class="service">
+            <h3>📱 Social Media Setup</h3>
+            <p>Perfect for: New businesses, social media makeover</p>
+            <p>Delivery: 4 hours</p>
+            <div class="price">$197</div>
+            <button class="buy-button" onclick="buyNow('social-setup', 19700)">🚀 BUY NOW</button>
+        </div>
+        
+        <div class="service">
+            <h3>📧 Email Marketing Launch</h3>
+            <p>Perfect for: Lead generation, customer retention</p>
+            <p>Delivery: 8 hours</p>
+            <div class="price">$397</div>
+            <button class="buy-button" onclick="buyNow('email-marketing', 39700)">💰 BUY NOW</button>
+        </div>
+    </div>
+    
+    <script>
+        const stripe = Stripe('pk_live_YOUR_NEW_PUBLISHABLE_KEY'); // Replace with your NEW key
+        
+        function buyNow(serviceType, amount) {
+            fetch('http://localhost:5000/create-checkout-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ service_type: serviceType, amount: amount })
+            })
+            .then(response => response.json())
+            .then(session => stripe.redirectToCheckout({ sessionId: session.id }))
+            .catch(error => alert('Error: ' + error));
+        }
+    </script>
+</body>
+</html>

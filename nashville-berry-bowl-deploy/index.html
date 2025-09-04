@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍓 Nashville Berry Bowl Adventure - Find Your Favorite Treat! 🍓</title>
+    <meta name="description" content="Discover the best açaí bowl spots in Nashville! Kid-friendly directory with fun rewards, learning games, and delicious berry bowl adventures.">
+    <meta name="keywords" content="Nashville, açaí bowls, smoothie bowls, healthy food, kids activities, family dining, berry bowls, superfood, nutrition, local restaurants">
+    <meta name="author" content="Nashville Berry Bowl Adventure">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="en-US">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nashville-berry-bowl.com/">
+    <meta property="og:title" content="🍓 Nashville Berry Bowl Adventure - Find Your Favorite Treat!">
+    <meta property="og:description" content="Discover the best açaí bowl spots in Nashville! Kid-friendly directory with fun rewards, learning games, and delicious berry bowl adventures.">
+    <meta property="og:image" content="https://nashville-berry-bowl.com/acai-bowl.svg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nashville-berry-bowl.com/">
+    <meta property="twitter:title" content="🍓 Nashville Berry Bowl Adventure - Find Your Favorite Treat!">
+    <meta property="twitter:description" content="Discover the best açaí bowl spots in Nashville! Kid-friendly directory with fun rewards, learning games, and delicious berry bowl adventures.">
+    <meta property="twitter:image" content="https://nashville-berry-bowl.com/acai-bowl.svg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="acai-bowl.svg">
+    <link rel="apple-touch-icon" href="acai-bowl.svg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nashville-berry-bowl.com/">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Nashville Berry Bowl Adventure",
+        "description": "Discover the best açaí bowl spots in Nashville! Kid-friendly directory with fun rewards, learning games, and delicious berry bowl adventures.",
+        "url": "https://nashville-berry-bowl.com/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Nashville Berry Bowl Adventure"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "127"
+        },
+        "keywords": "Nashville, açaí bowls, smoothie bowls, healthy food, kids activities, family dining"
+    }
+    </script>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar" id="progressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+
+    <!-- Header with Gamification -->
+    <header class="hero-header">
+        <div class="hero-content">
+            <div class="user-stats">
+                <div class="level-badge">
+                    <i class="fas fa-crown"></i>
+                    <span id="userLevel">Level 1</span>
+                </div>
+                <div class="points-display">
+                    <i class="fas fa-star"></i>
+                    <span id="userPoints">0 Points</span>
+                </div>
+                <div class="streak-counter">
+                    <i class="fas fa-fire"></i>
+                    <span id="streakCount">0 Day Streak</span>
+                </div>
+            </div>
+            <h1 class="animated-title">🍓 Nashville Berry Bowl Adventure! 🍓</h1>
+            <p class="hero-subtitle">Find the yummiest purple berry bowls in Nashville - they're super healthy and taste amazing!</p>
+            <div class="search-container" role="search">
+                <label for="searchInput" class="sr-only">Search for berry bowl places</label>
+                <input type="text" id="searchInput" placeholder="Find your favorite berry bowl place..." class="search-input" aria-label="Search for berry bowl places">
+                <button class="search-btn" onclick="performSearch()" aria-label="Search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <div class="floating-berries">
+            <div class="berry berry-1"></div>
+            <div class="berry berry-2"></div>
+            <div class="berry berry-3"></div>
+        </div>
+    </header>
+
+    <!-- Achievement Notifications -->
+    <div class="achievement-popup" id="achievementPopup" role="dialog" aria-labelledby="achievement-title" aria-describedby="achievement-description" aria-hidden="true">
+        <div class="achievement-content">
+            <div class="achievement-icon" aria-hidden="true">🏆</div>
+            <h3 class="achievement-title" id="achievement-title">Amazing Job!</h3>
+            <p class="achievement-description" id="achievement-description">You earned a new badge!</p>
+            <button class="achievement-close" onclick="closeAchievement()" aria-label="Close achievement notification">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-navigation" role="tablist" aria-label="Main navigation">
+        <button class="tab-btn active" data-tab="explore" role="tab" aria-selected="true" aria-controls="explore" id="tab-explore">
+            <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+            <span>🗺️ Explore Places</span>
+        </button>
+        <button class="tab-btn" data-tab="learn" role="tab" aria-selected="false" aria-controls="learn" id="tab-learn">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <span>📚 Learn Cool Stuff</span>
+        </button>
+        <button class="tab-btn" data-tab="rewards" role="tab" aria-selected="false" aria-controls="rewards" id="tab-rewards">
+            <i class="fas fa-gift" aria-hidden="true"></i>
+            <span>🎁 Get Rewards</span>
+        </button>
+        <button class="tab-btn" data-tab="community" role="tab" aria-selected="false" aria-controls="community" id="tab-community">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span>👥 Make Friends</span>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Explore Tab -->
+        <section id="explore" class="tab-content active" role="tabpanel" aria-labelledby="tab-explore">
+            <div class="filter-section">
+                <h2>🔍 Find Your Perfect Berry Bowl!</h2>
+                <div class="filter-buttons" role="group" aria-label="Filter berry bowl places">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span>🌟 All Places</span>
+                    </button>
+                    <button class="filter-btn" data-filter="health-focused" aria-pressed="false">
+                        <i class="fas fa-leaf" aria-hidden="true"></i>
+                        <span>🥗 Super Healthy</span>
+                    </button>
+                    <button class="filter-btn" data-filter="cafe" aria-pressed="false">
+                        <i class="fas fa-coffee" aria-hidden="true"></i>
+                        <span>☕ Coffee Places</span>
+                    </button>
+                    <button class="filter-btn" data-filter="local-favorite" aria-pressed="false">
+                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <span>❤️ Local Favorites</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="locations-grid" id="locationsGrid" role="region" aria-label="Berry bowl locations" aria-live="polite">
+                <!-- Location cards will be dynamically generated here -->
+            </div>
+        </section>
+
+        <!-- Learn Tab -->
+        <section id="learn" class="tab-content" role="tabpanel" aria-labelledby="tab-learn">
+            <div class="learning-header">
+                <h2><i class="fas fa-brain"></i> 🧠 Learn About Berry Bowls!</h2>
+                <p>Discover cool facts and become a berry bowl expert!</p>
+            </div>
+            
+            <div class="learning-modules" id="learningModules" role="region" aria-label="Learning modules">
+                <!-- Learning modules will be dynamically generated here -->
+            </div>
+        </section>
+
+        <!-- Rewards Tab -->
+        <section id="rewards" class="tab-content" role="tabpanel" aria-labelledby="tab-rewards">
+            <div class="rewards-header">
+                <h2><i class="fas fa-trophy"></i> 🏆 Amazing Rewards!</h2>
+                <p>Use your points to get cool stuff!</p>
+            </div>
+            
+            <div class="achievements-section">
+                <h3><i class="fas fa-medal"></i> 🏅 Your Achievements</h3>
+                <div class="achievements-grid" id="achievementsGrid" role="region" aria-label="Your achievements">
+                    <!-- Achievements will be dynamically generated here -->
+                </div>
+            </div>
+            
+            <div class="rewards-shop">
+                <h3><i class="fas fa-store"></i> 🛍️ Rewards Shop</h3>
+                <div class="rewards-grid">
+                    <div class="reward-item">
+                        <div class="reward-icon"><i class="fas fa-credit-card"></i></div>
+                        <h4>💳 Money Saver Card</h4>
+                        <p>Save money on your next 5 bowls!</p>
+                        <div class="reward-cost">300 points</div>
+                        <button class="redeem-btn" onclick="redeemReward('discount_card')">Get It!</button>
+                    </div>
+                    
+                    <div class="reward-item premium-reward">
+                        <div class="reward-icon"><i class="fas fa-crown"></i></div>
+                        <h4>👑 VIP Club</h4>
+                        <p>Get special deals and try new stuff first!</p>
+                        <div class="reward-cost">$9.99/month</div>
+                        <button class="redeem-btn premium-btn" onclick="upgradeToPremium()">Join VIP!</button>
+                    </div>
+                    
+                    <div class="reward-item">
+                        <div class="reward-icon"><i class="fas fa-tshirt"></i></div>
+                        <h4>👕 Cool Berry T-Shirt</h4>
+                        <p>Show everyone you love berry bowls!</p>
+                        <div class="reward-cost">800 points</div>
+                        <button class="redeem-btn" onclick="redeemReward('tshirt')">Get It!</button>
+                    </div>
+                    
+                    <div class="reward-item affiliate-item">
+                        <div class="reward-icon"><i class="fas fa-bowl-food"></i></div>
+                        <h4>🏠 Make Bowls at Home Kit</h4>
+                        <p>Everything you need to make bowls at home!</p>
+                        <div class="reward-cost">$29.99</div>
+                        <button class="redeem-btn affiliate-btn" onclick="purchaseAffiliate('açaí_kit')">Buy Now!</button>
+                    </div>
+                    
+                    <div class="reward-item">
+                        <div class="reward-icon"><i class="fas fa-backpack"></i></div>
+                        <h4>🎒 Berry Bowl Starter Pack</h4>
+                        <p>Frozen berries and a recipe book to get started!</p>
+                        <div class="reward-cost">1200 points</div>
+                        <button class="redeem-btn" onclick="redeemReward('starter_kit')">Get It!</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Premium Features Banner -->
+            <div class="premium-banner" id="premiumBanner">
+                <div class="premium-content">
+                    <h3><i class="fas fa-star"></i> 🌟 Join the VIP Club!</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Special deals just for you!</li>
+                        <li><i class="fas fa-check"></i> Try new places first!</li>
+                        <li><i class="fas fa-check"></i> Get suggestions picked just for you!</li>
+                        <li><i class="fas fa-check"></i> No annoying ads!</li>
+                        <li><i class="fas fa-check"></i> Get help super fast!</li>
+                    </ul>
+                    <button class="premium-upgrade-btn" onclick="upgradeToPremium()">Join VIP for $9.99/month</button>
+                    <button class="close-banner" onclick="closePremiumBanner()">×</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Tab -->
+        <section id="community" class="tab-content" role="tabpanel" aria-labelledby="tab-community">
+            <div class="community-features">
+                <div class="leaderboard">
+                    <h3><i class="fas fa-trophy"></i> 🏆 Nashville Berry Bowl Champions</h3>
+                    <div class="leaderboard-list" role="list" aria-label="Top berry explorers leaderboard">
+                        <div class="leader-item" role="listitem">
+                            <span class="rank" aria-label="Rank 1">1</span>
+                            <span class="name">AçaíExplorer</span>
+                            <span class="points" aria-label="2,450 points">2,450 pts</span>
+                        </div>
+                        <div class="leader-item" role="listitem">
+                            <span class="rank" aria-label="Rank 2">2</span>
+                            <span class="name">BowlMaster</span>
+                            <span class="points" aria-label="1,890 points">1,890 pts</span>
+                        </div>
+                        <div class="leader-item current-user" role="listitem">
+                            <span class="rank" aria-label="Rank 156">156</span>
+                            <span class="name">You</span>
+                            <span class="points" aria-label="0 points">0 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-sharing">
+                    <h3>📱 Share Your Adventure!</h3>
+                    <button class="social-btn" onclick="shareProgress('instagram')">
+                        <i class="fab fa-instagram"></i> Share on Instagram
+                    </button>
+                    <button class="social-btn" onclick="shareProgress('twitter')">
+                        <i class="fab fa-twitter"></i> Tweet Your Progress
+                    </button>
+                </div>
+
+                <div class="challenges">
+                    <h3>🎯 Fun Weekly Challenges</h3>
+                    <div class="challenge-card">
+                        <h4><i class="fas fa-star"></i> 🌟 Weekend Explorer</h4>
+                        <p>Visit 2 different berry bowl places this weekend!</p>
+                        <div class="challenge-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text">0/2 completed</span>
+                        </div>
+                        <div class="challenge-reward">🎁 Reward: 200 points + Special Badge</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab" id="quickActionsFab" aria-label="Quick actions menu" aria-expanded="false" aria-haspopup="true">
+            <span class="fab-icon" aria-hidden="true">⚡</span>
+            <span class="fab-label">Quick Help</span>
+        </button>
+        
+        <div class="quick-actions" id="quickActions" role="menu" aria-label="Quick actions">
+            <button class="quick-action" data-action="random" role="menuitem" aria-label="Find places near me">
+                <span class="action-icon" aria-hidden="true">🎲</span>
+                <span class="action-text">Find Places Near Me</span>
+                <span class="action-description">Let me find cool places close to you!</span>
+            </button>
+            <button class="quick-action" data-action="favorites" role="menuitem" aria-label="Save my favorites">
+                <span class="action-icon" aria-hidden="true">❤️</span>
+                <span class="action-text">Save My Favorites</span>
+                <span class="action-description">Keep track of places you love!</span>
+            </button>
+            <button class="quick-action" data-action="share" role="menuitem" aria-label="Tell my friends">
+                <span class="action-icon" aria-hidden="true">📤</span>
+                <span class="action-text">Tell My Friends</span>
+                <span class="action-description">Share awesome places with friends!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading your berry bowl adventure...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Agency Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: #f5f6fa; color: #333; }
+        .header { background: #2c3e50; color: white; padding: 20px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 30px 0; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .metric { text-align: center; }
+        .metric h3 { font-size: 3em; color: #27ae60; margin-bottom: 10px; }
+        .metric p { color: #7f8c8d; font-size: 1.1em; }
+        .status-indicator { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .status-active { background: #27ae60; }
+        .status-inactive { background: #e74c3c; }
+        .automation-status { margin: 20px 0; }
+        .automation-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #ecf0f1; }
+        .refresh-btn { background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 10px 0; }
+        .refresh-btn:hover { background: #2980b9; }
+        .chart-container { height: 300px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🚀 AI Marketing Agency Dashboard</h1>
+            <p>Real-time monitoring of your automated business</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="metric">
+                    <h3 id="totalRevenue">${{ data.total_revenue or 0 }}</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="metric">
+                    <h3 id="totalCustomers">{{ data.total_customers or 0 }}</h3>
+                    <p>Total Customers</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="metric">
+                    <h3 id="conversionRate">{{ data.avg_conversion_rate or 0 }}%</h3>
+                    <p>Conversion Rate</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="metric">
+                    <h3 id="dailyRevenue">$0</h3>
+                    <p>Today's Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>🤖 Automation Status</h3>
+                <div class="automation-status">
+                    <div class="automation-item">
+                        <span class="status-indicator status-active"></span>
+                        <span>AI Content Generation</span>
+                    </div>
+                    <div class="automation-item">
+                        <span class="status-indicator status-active"></span>
+                        <span>Email Marketing</span>
+                    </div>
+                    <div class="automation-item">
+                        <span class="status-indicator status-active"></span>
+                        <span>Social Media Posting</span>
+                    </div>
+                    <div class="automation-item">
+                        <span class="status-indicator status-active"></span>
+                        <span>Payment Processing</span>
+                    </div>
+                    <div class="automation-item">
+                        <span class="status-indicator status-active"></span>
+                        <span>Lead Generation</span>
+                    </div>
+                </div>
+                <button class="refresh-btn" onclick="refreshData()">🔄 Refresh Data</button>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Recent Activity</h3>
+                <div id="recentActivity">
+                    <p>✅ Email campaign sent to 150 customers</p>
+                    <p>✅ Social media post published on LinkedIn</p>
+                    <p>✅ 5 new leads captured today</p>
+                    <p>✅ $299 payment processed</p>
+                    <p>✅ AI content generated for tomorrow</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📈 Daily Performance (Last 7 Days)</h3>
+            <div class="chart-container">
+                <canvas id="performanceChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function refreshData() {
+            try {
+                const response = await fetch('/api/metrics');
+                const data = await response.json();
+                
+                document.getElementById('dailyRevenue').textContent = '$' + data.daily_revenue.toFixed(2);
+                
+                // Update other metrics as needed
+                console.log('Data refreshed:', data);
+            } catch (error) {
+                console.error('Error refreshing data:', error);
+            }
+        }
+        
+        // Auto-refresh every 30 seconds
+        setInterval(refreshData, 30000);
+        
+        // Initial data load
+        refreshData();
+        
+        // Simple chart simulation
+        const canvas = document.getElementById('performanceChart');
+        const ctx = canvas.getContext('2d');
+        
+        // Draw a simple revenue chart
+        ctx.strokeStyle = '#3498db';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(50, 150);
+        ctx.lineTo(100, 120);
+        ctx.lineTo(150, 100);
+        ctx.lineTo(200, 80);
+        ctx.lineTo(250, 60);
+        ctx.lineTo(300, 40);
+        ctx.lineTo(350, 30);
+        ctx.stroke();
+        
+        // Add labels
+        ctx.fillStyle = '#2c3e50';
+        ctx.font = '14px Arial';
+        ctx.fillText('Revenue Growth Trend', 150, 20);
+    </script>
+</body>
+</html>

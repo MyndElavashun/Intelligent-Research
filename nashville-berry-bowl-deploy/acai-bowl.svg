@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- Background gradient -->
+  <defs>
+    <radialGradient id="bowlGradient" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#8e44ad;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#3498db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e74c3c;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="bowlShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:rgba(0,0,0,0);stop-opacity:0" />
+      <stop offset="100%" style="stop-color:rgba(0,0,0,0.3);stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Bowl base -->
+  <ellipse cx="150" cy="140" rx="120" ry="45" fill="#2c3e50" opacity="0.8"/>
+  <ellipse cx="150" cy="135" rx="115" ry="40" fill="#34495e"/>
+  
+  <!-- Açaí base -->
+  <ellipse cx="150" cy="130" rx="110" ry="35" fill="#8e44ad"/>
+  
+  <!-- Blueberries -->
+  <circle cx="120" cy="120" r="8" fill="#2c3e50"/>
+  <circle cx="135" cy="115" r="6" fill="#34495e"/>
+  <circle cx="165" cy="118" r="7" fill="#2c3e50"/>
+  <circle cx="180" cy="125" r="5" fill="#34495e"/>
+  
+  <!-- Granola pieces -->
+  <rect x="100" y="125" width="12" height="8" rx="2" fill="#d4a574" transform="rotate(15 106 129)"/>
+  <rect x="190" y="120" width="10" height="6" rx="2" fill="#c8956d" transform="rotate(-20 195 123)"/>
+  <rect x="140" y="135" width="8" height="5" rx="1" fill="#d4a574" transform="rotate(45 144 137)"/>
+  
+  <!-- Coconut flakes -->
+  <ellipse cx="110" cy="115" rx="6" ry="3" fill="#f8f9fa" transform="rotate(30 110 115)"/>
+  <ellipse cx="175" cy="112" rx="5" ry="2" fill="#f8f9fa" transform="rotate(-15 175 112)"/>
+  <ellipse cx="155" cy="125" rx="4" ry="2" fill="#f8f9fa" transform="rotate(60 155 125)"/>
+  
+  <!-- Banana slices -->
+  <ellipse cx="130" cy="105" rx="12" ry="8" fill="#f1c40f" opacity="0.9"/>
+  <ellipse cx="170" cy="108" rx="10" ry="6" fill="#f39c12" opacity="0.9"/>
+  
+  <!-- Strawberry slice -->
+  <path d="M 145 100 L 155 95 L 160 105 L 150 110 Z" fill="#e74c3c"/>
+  <circle cx="152" cy="102" r="1" fill="#27ae60"/>
+  
+  <!-- Bowl rim highlight -->
+  <ellipse cx="150" cy="95" rx="115" ry="8" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  
+  <!-- Sparkle effects -->
+  <circle cx="90" cy="80" r="2" fill="#f8f9fa" opacity="0.8"/>
+  <circle cx="210" cy="85" r="1.5" fill="#f8f9fa" opacity="0.6"/>
+  <circle cx="160" cy="70" r="1" fill="#f8f9fa" opacity="0.9"/>
+  
+  <!-- Traditional Brazilian touch - small açaí berries around -->
+  <circle cx="80" cy="160" r="3" fill="#8e44ad" opacity="0.7"/>
+  <circle cx="220" cy="165" r="2.5" fill="#8e44ad" opacity="0.6"/>
+  <circle cx="75" cy="140" r="2" fill="#8e44ad" opacity="0.5"/>
+</svg>

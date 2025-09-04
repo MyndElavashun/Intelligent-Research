@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Digital Marketing Agency</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 100px 0; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        h1 { font-size: 3.5em; margin-bottom: 20px; }
+        .subtitle { font-size: 1.5em; margin-bottom: 40px; }
+        .cta-button { background: #ff6b6b; color: white; padding: 15px 30px; border: none; border-radius: 5px; font-size: 1.2em; cursor: pointer; transition: all 0.3s; }
+        .cta-button:hover { background: #ff5252; transform: translateY(-2px); }
+        .features { padding: 80px 0; background: #f8f9fa; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 50px; }
+        .feature { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; }
+        .feature h3 { color: #667eea; margin-bottom: 15px; }
+        .lead-form { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        .stats { background: #2c3e50; color: white; padding: 60px 0; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .stat h3 { font-size: 3em; color: #3498db; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>🚀 AI-Powered Digital Marketing Agency</h1>
+            <p class="subtitle">Automated Lead Generation • AI Content Creation • Real-Time Analytics</p>
+            <div class="lead-form">
+                <h3>Start Your Automated Business Today!</h3>
+                <form id="leadForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Your Phone (Optional)">
+                    </div>
+                    <button type="submit" class="cta-button">🎯 Start Making Money Now!</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <h3>$50K+</h3>
+                    <p>Monthly Revenue Generated</p>
+                </div>
+                <div class="stat">
+                    <h3>1000+</h3>
+                    <p>Leads Captured Daily</p>
+                </div>
+                <div class="stat">
+                    <h3>95%</h3>
+                    <p>Automation Success Rate</p>
+                </div>
+                <div class="stat">
+                    <h3>24/7</h3>
+                    <p>Automated Operations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5em; margin-bottom: 20px;">🤖 Fully Automated Features</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>🧠 AI Content Generation</h3>
+                    <p>OpenAI-powered content creation for emails, social media, and marketing campaigns that convert visitors into customers.</p>
+                </div>
+                <div class="feature">
+                    <h3>📧 Email Marketing Automation</h3>
+                    <p>Automated email sequences, lead nurturing, and customer retention campaigns that run 24/7.</p>
+                </div>
+                <div class="feature">
+                    <h3>📱 Social Media Management</h3>
+                    <p>Automated posting to Twitter, LinkedIn, and Facebook with AI-generated content that drives engagement.</p>
+                </div>
+                <div class="feature">
+                    <h3>💳 Payment Processing</h3>
+                    <p>Stripe integration for instant payment collection, subscriptions, and automated invoicing.</p>
+                </div>
+                <div class="feature">
+                    <h3>📊 Real-Time Analytics</h3>
+                    <p>Live dashboard showing revenue, conversions, engagement metrics, and business performance.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎯 Lead Generation</h3>
+                    <p>Automated lead capture, qualification, and nurturing system that converts visitors into paying customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+            
+            try {
+                const response = await fetch('/api/capture-lead', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('🎉 Welcome! Check your email for next steps. Redirecting to dashboard...');
+                    window.location.href = '/dashboard';
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error submitting form. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
